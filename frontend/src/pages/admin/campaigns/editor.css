@@ -1,0 +1,11 @@
+.campaign-editor .ql-toolbar.ql-snow { border: 0; border-bottom: 1px solid var(--border); background: var(--muted); padding: 12px; }
+.campaign-editor .ql-container.ql-snow { border: 0; font: inherit; }
+.campaign-editor .ql-editor { min-height: 320px; font-size: 15px; line-height: 1.7; padding: 20px; color: var(--foreground); overflow-wrap: anywhere; }
+.campaign-editor .ql-editor img { max-width: 100%; height: auto; }
+.campaign-editor .ql-snow .ql-picker { color: var(--foreground); }
+.campaign-editor .ql-snow .ql-stroke { stroke: var(--foreground); }
+.campaign-editor .ql-snow .ql-fill { fill: var(--foreground); }
+.campaign-editor .ql-snow .ql-picker-options { background: var(--card); border-color: var(--border); }
+.campaign-editor .ql-snow .ql-tooltip { left: 8px !important; max-width: calc(100% - 16px); background: var(--card); color: var(--foreground); border-color: var(--border); }
+.campaign-editor .ql-toolbar button { min-width: 32px; min-height: 32px; }
+@media (max-width: 640px) { .campaign-editor .ql-toolbar .ql-formats { margin-right: 8px; margin-bottom: 6px; } .campaign-editor .ql-editor { padding: 14px; min-height: 280px; } }

@@ -1,0 +1,346 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/* Size-adjusted fallback for Inter — prevents font-swap layout shift (CLS).
+   Arial rendered at these metrics matches Inter's cap-height and spacing
+   so text lines occupy identical height before and after font load. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #F8FAFC;
+  --foreground: #003152;
+  --card: #FFFFFF;
+  --card-foreground: #003152;
+  --popover: #FFFFFF;
+  --popover-foreground: #003152;
+  --primary: #003152;
+  --primary-foreground: #FFFFFF;
+  --secondary: #addff1;
+  --secondary-foreground: #003152;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
+  --accent: #addff1;
+  --accent-foreground: #003152;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #003152;
+  --radius: 1.5rem;
+
+  /* Custom QuickShuttle Brand Colors */
+  --shuttle-dark: #003152;      /* Primary Navy */
+  --shuttle-mid: #0F5A8A;       /* NEW: Mid Blue for depth */
+  --shuttle-light: #addff1;     /* Pale Blue for subtle backgrounds */
+  
+  /* NEW: Warm Accent Colors for Call-to-Action (Pop Effect) */
+  --shuttle-accent-warm: #FF5A5F; 
+  --shuttle-accent-warm-hover: #E0484D;
+
+  /* ── Offer / Discount Card Colors ──────────────────────────────────────
+     Use ONLY these variables for offer card backgrounds (HomepageOffers,
+     AllCoupons, PromoCards). Changing a value here updates every card
+     that references it — do NOT hardcode hex in JSX.
+  ─────────────────────────────────────────────────────────────────────── */
+  --offer-card-coral: #FF5A5F;     /* Coral Red  — energetic, high urgency  */
+  --offer-card-green: #059669;     /* Emerald    — fresh, savings feel      */
+  --offer-card-violet: #6D28D9;    /* Deep Violet — premium, exclusive      */
+  --offer-card-amber: #D97706;     /* Amber      — warm, festive            */
+  --offer-card-rose: #BE185D;      /* Rose       — bold, eye-catching       */
+
+  /* Feature Colors */
+  --seat-success: #22C55E;
+  --seat-info: #3B82F6;
+  --seat-error: #EF4444;
+
+  /* Seat Layout Colors */
+  --seat-seater: var(--seat-success);
+  --seat-sleeper: var(--seat-info);
+  --seat-none: var(--seat-error);
+}
+
+.dark {
+  --background: #001a2c;
+  --foreground: #F8FAFC;
+  --card: #003152;
+  --card-foreground: #F8FAFC;
+  --popover: #003152;
+  --popover-foreground: #F8FAFC;
+  --primary: #addff1;
+  --primary-foreground: #003152;
+  --secondary: #1e4b6d;
+  --secondary-foreground: #F8FAFC;
+  --muted: #1e4b6d;
+  --muted-foreground: #94A3B8;
+  --accent: #1e4b6d;
+  --accent-foreground: #F8FAFC;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #1e4b6d;
+  --input: #1e4b6d;
+  --ring: #addff1;
+
+  /* Custom QuickShuttle Dark Mode Updates */
+  --shuttle-mid: #1e4b6d;
+  --shuttle-accent-warm: #FF5A5F;
+  --shuttle-accent-warm-hover: #E0484D;
+
+  /* Seat Layout Colors */
+  --seat-seater: #22C55E;
+  --seat-sleeper: #3B82F6;
+  --seat-none: #EF4444;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', 'system-ui', 'sans-serif';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* QuickShuttle Custom Colors */
+  --color-seat-success: var(--seat-success);
+  --color-seat-info: var(--seat-info);
+  --color-seat-error: var(--seat-error);
+  --color-seat-seater: var(--seat-seater);
+  --color-seat-sleeper: var(--seat-sleeper);
+  --color-seat-none: var(--seat-none);
+  
+  --color-shuttle-dark: var(--shuttle-dark);
+  --color-shuttle-mid: var(--shuttle-mid);
+  --color-shuttle-light: var(--shuttle-light);
+  --color-shuttle-accent-warm: var(--shuttle-accent-warm);
+  --color-shuttle-accent-warm-hover: var(--shuttle-accent-warm-hover);
+
+  /* Offer card color tokens */
+  --color-offer-card-coral: var(--offer-card-coral);
+  --color-offer-card-green: var(--offer-card-green);
+  --color-offer-card-violet: var(--offer-card-violet);
+  --color-offer-card-amber: var(--offer-card-amber);
+  --color-offer-card-rose: var(--offer-card-rose);
+
+  /* QuickShuttle custom classes for gradients */
+  --background-image-qs-gradient: linear-gradient(135deg, var(--shuttle-dark) 0%, var(--shuttle-mid) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html, body {
+    @apply overflow-x-hidden scroll-smooth;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  html.dashboard-scroll-lock,
+  body.dashboard-scroll-lock,
+  body.dashboard-scroll-lock #root {
+    height: 100%;
+    max-height: 100%;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+  }
+
+  .container {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+  
+  /* Semantic Typography Classes */
+  .qs-display {
+    @apply text-4xl md:text-5xl lg:text-7xl font-black leading-tight text-shuttle-dark;
+  }
+  
+  .qs-h1 {
+    @apply text-2xl md:text-3xl lg:text-5xl font-black text-shuttle-dark;
+  }
+  
+  .qs-h2 {
+    @apply text-lg md:text-xl lg:text-2xl font-bold text-shuttle-dark;
+  }
+  
+  .qs-text-lead {
+    @apply text-base md:text-lg lg:text-xl text-slate-600 leading-relaxed;
+  }
+  
+  .qs-text-body {
+    @apply text-sm md:text-base text-slate-500 leading-relaxed;
+  }
+  
+  .qs-text-muted {
+    @apply text-xs md:text-sm text-slate-400 font-medium;
+  }
+
+  .legal-content {
+    @apply text-[15px] leading-7 text-slate-600;
+  }
+
+  .legal-content > section {
+    @apply overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7 lg:p-8;
+    border-left: 3px solid rgba(173, 223, 241, 0.9);
+    margin-bottom: 0 !important;
+  }
+
+  .legal-content h2 {
+    @apply font-extrabold text-shuttle-dark;
+    font-size: 1.5rem !important;
+    line-height: 1.3 !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .legal-content h3 {
+    @apply font-bold text-shuttle-dark;
+    font-size: 1.125rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .legal-content p,
+  .legal-content li {
+    color: #475569 !important;
+    font-size: 0.9375rem !important;
+    line-height: 1.75 !important;
+  }
+
+  .legal-content ul,
+  .legal-content ol {
+    @apply space-y-2;
+  }
+
+  /* Layout Sections */
+  .qs-section {
+    @apply py-20 md:py-32 flex flex-col items-center overflow-hidden;
+  }
+
+  /* NEW: Use the rich gradient for the Hero section instead of flat dark blue */
+  .qs-hero-section {
+    @apply pt-28 pb-16 md:pt-48 md:pb-40 flex flex-col items-center bg-[image:var(--background-image-qs-gradient)] text-white relative overflow-hidden;
+  }
+
+  .qs-section-dark {
+    @apply py-20 md:py-32 bg-shuttle-dark text-white relative overflow-hidden flex flex-col items-center;
+  }
+  
+  /* Cards & Badges */
+  .qs-card {
+    @apply bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm transition-all duration-500 flex flex-col hover:shadow-2xl hover:shadow-shuttle-dark/5 hover:-translate-y-1 active:scale-[0.98];
+  }
+
+  .qs-card-glass {
+    @apply bg-white/10 backdrop-blur-md p-10 rounded-[3rem] border border-white/10 transition-all duration-500 flex flex-col hover:bg-white/20 active:scale-[0.98];
+  }
+
+  .qs-badge {
+    @apply inline-flex items-center gap-2 bg-shuttle-light/30 text-shuttle-dark px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all hover:bg-shuttle-light/50;
+  }
+  
+  /* Buttons */
+  .qs-btn-primary {
+    @apply !h-16 !px-8 bg-shuttle-dark text-shuttle-light hover:bg-shuttle-dark/95 !rounded-2xl !flex !items-center !gap-4 transition-all active:scale-95 shadow-xl shadow-shuttle-dark/20 font-black tracking-tight;
+  }
+
+  /* NEW: The Warm Accent Button for Booking/Payments */
+  .qs-btn-accent {
+    @apply !h-16 !px-8 bg-shuttle-accent-warm text-white hover:bg-shuttle-accent-warm-hover !rounded-2xl !flex !items-center !justify-center !gap-4 transition-all active:scale-95 shadow-xl shadow-shuttle-accent-warm/30 font-black tracking-tight;
+  }
+
+  .qs-btn-nav {
+    @apply !h-12 !px-8 bg-shuttle-dark text-shuttle-light hover:bg-shuttle-dark/95 !rounded-full !flex !items-center !justify-center text-sm font-black shadow-lg shadow-shuttle-dark/20 active:scale-95 transition-all;
+  }
+
+  .qs-btn-outline {
+    @apply !h-12 !px-6 border-2 border-shuttle-dark/10 bg-shuttle-dark/[0.03] text-shuttle-dark hover:bg-shuttle-dark hover:text-shuttle-light hover:border-shuttle-dark !rounded-2xl transition-all font-black shadow-sm hover:shadow-md active:scale-95;
+  }
+
+  /* Footer Specifics */
+  .qs-footer-text {
+    @apply text-xs text-slate-400 font-black tracking-widest uppercase text-center;
+  }
+
+  .qs-footer-developer {
+    @apply text-[9px] text-slate-400 uppercase tracking-[0.3em] font-bold text-center mt-2 opacity-80;
+  }
+}
+
+/* Google Places Autocomplete dropdown */
+.pac-container {
+  z-index: 100050 !important;
+  pointer-events: auto;
+  font-family: inherit;
+}
+
+/* Premium Minimal Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 49, 82, 0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 49, 82, 0.25);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 49, 82, 0.4) !important;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.custom-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: thin;    /* Firefox */
+  scrollbar-color: rgba(0, 49, 82, 0.1) transparent;
+}
+
+.hidden-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hidden-scrollbar::-webkit-scrollbar {
+  display: none;
+}

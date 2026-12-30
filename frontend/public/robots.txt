@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /dashboard
+Disallow: /login
+Disallow: /booking
+Disallow: /driver
+Disallow: /ticket
+Disallow: /track
+
+Sitemap: https://quickshuttle.in/sitemap.xml

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/headerlogo.png" />
+    <link rel="apple-touch-icon" href="/icon-192x192.png" />
+
+    <!-- Preconnect for QuickShuttle API — eliminates DNS+TLS from LCP critical path -->
+    <link rel="preconnect" href="https://api.quickshuttle.in" />
+
+    <!-- Preconnect for Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Non-render-blocking font load: media=print loads without blocking paint;
+         onload swaps it to all so text reflowed once fonts arrive -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+    <noscript>
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    </noscript>
+
+    <!-- Primary SEO Meta Tags -->
+    <title>QuickShuttle - Bus &amp; Shuttle Services | Passenger App Booking</title>
+    <meta name="description" content="Discover QuickShuttle bus and shuttle services online, then use the Passenger App for seat booking, PhonePe payment, digital tickets, live tracking, and trip support." />
+    <meta name="keywords" content="bus ticket booking, shuttle booking online, QuickShuttle, book shuttle tickets India, intercity bus booking, office commute shuttle, affordable bus fare, real-time bus tracking, digital bus ticket, NCR shuttle, Greater Noida shuttle" />
+    <meta name="author" content="UNIVERSAL NCR TRANSPORT" />
+    <meta name="application-name" content="QuickShuttle" />
+    <meta name="theme-color" content="#003152" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://quickshuttle.in/" />
+    <link rel="alternate" href="https://quickshuttle.in/" hreflang="en-IN" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://quickshuttle.in/" />
+    <meta property="og:title" content="QuickShuttle - Bus &amp; Shuttle Services" />
+    <meta property="og:description" content="Discover routes on the QuickShuttle website and use the Passenger App for seat booking, secure payment, live tracking, and digital tickets." />
+    <meta property="og:image" content="https://quickshuttle.in/banner.png" />
+    <meta property="og:image:alt" content="QuickShuttle online bus and shuttle ticket booking" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="QuickShuttle" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://quickshuttle.in/" />
+    <meta name="twitter:title" content="QuickShuttle - Bus &amp; Shuttle Services" />
+    <meta name="twitter:description" content="Discover routes online and use the QuickShuttle Passenger App for booking, payment, live tracking, and digital tickets." />
+    <meta name="twitter:image" content="https://quickshuttle.in/banner.png" />
+    <meta name="twitter:image:alt" content="QuickShuttle online bus and shuttle ticket booking" />
+
+    <!-- JSON-LD Structured Data -->
+    <script id="quickshuttle-structured-data" type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://quickshuttle.in/#website",
+          "url": "https://quickshuttle.in/",
+          "name": "QuickShuttle",
+          "description": "QuickShuttle service information, route discovery, customer support, and booking policies.",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://quickshuttle.in/search?startCity={startCity}&endCity={endCity}&journeyDate={journeyDate}",
+            "query-input": "required name=startCity"
+          }
+        },
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://quickshuttle.in/#app",
+          "name": "QuickShuttle",
+          "description": "Search scheduled bus and shuttle services, choose available seats, pay securely, and access digital tickets.",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "Android, iOS",
+          "url": "https://quickshuttle.in",
+          "logo": "https://quickshuttle.in/logo.png"
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://quickshuttle.in/#business",
+          "name": "UNIVERSAL NCR TRANSPORT",
+          "legalName": "BHWANENDRA PRATAP SINGH",
+          "alternateName": "QuickShuttle",
+          "brand": {
+            "@type": "Brand",
+            "name": "QuickShuttle"
+          },
+          "description": "Online bus and shuttle ticketing and transit support service.",
+          "url": "https://quickshuttle.in",
+          "logo": "https://quickshuttle.in/logo.png",
+          "image": "https://quickshuttle.in/banner.png",
+          "telephone": "+91-8076215169",
+          "email": "support@quickshuttle.in",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "B-266, ALPHA-1",
+            "addressLocality": "Greater Noida",
+            "addressRegion": "Uttar Pradesh",
+            "postalCode": "201308",
+            "addressCountry": "IN"
+          }
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
