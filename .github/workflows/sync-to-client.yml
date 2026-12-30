@@ -1,0 +1,41 @@
+name: Auto Sync to Client Repo
+
+on:
+  push:
+    branches:
+      - main 
+
+jobs:
+  copy-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Dev Repo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Push to Client Repo
+        env:
+          TOKEN: ${{ secrets.CLIENT_REPO_TOKEN }}
+        run: |
+          # 1. Git Config (Yahan apna email aur naam dal sakte hain)
+          git config --global user.email "montythakur@example.com"
+          git config --global user.name "Narendra Singh"
+
+          # 2. Client repo clone (Aapki di hui URL ke sath)
+          git clone https://x-access-token:$TOKEN@github.com/Montythakur9870/QuickShuttleBackup.git client_folder
+
+          # 3. Purane files delete karna (taaki naya clean code jaye)
+          cd client_folder
+          find . -maxdepth 1 ! -name '.git' ! -name '.' -exec rm -rf {} +
+          cd ..
+
+          # 4. Dev repo se sara code Client folder me copy karna
+          # Hum .git aur .github folders ko copy nahi kar rahe hain
+          rsync -av --exclude='.git' --exclude='.github' ./ client_folder/
+
+          # 5. Changes ko Client repo me push karna
+          cd client_folder
+          git add .
+          git commit -m "Auto-update: ${{ github.event.head_commit.message }}" || echo "No changes to sync"
+          git push origin main

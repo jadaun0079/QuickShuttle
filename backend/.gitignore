@@ -1,0 +1,69 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Dependencies & Build outputs
+node_modules
+dist
+dist-ssr
+*.local
+dist.zip
+build/
+.next/
+
+# IDE & Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.vs
+*.swp
+*.swo
+*.swc
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Testing & Coverage
+coverage/
+.nyc_output/
+*.coverage
+
+# OS specific
+Thumbs.db
+.AppleDouble
+.LSOverride
+*.rar
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.cache
+.parcel-cache
+
+# IDE Specific
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+.idea/
+*.iml
+out/
+
+# Performance & Analytics
+stats.html
+.profile
+
+# Runtime uploads
+uploads/
+
+# Local Firebase service account (never commit)
+firebase-service-account*.json
+.env

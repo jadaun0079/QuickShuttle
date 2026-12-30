@@ -1,0 +1,30 @@
+const express = require('express');
+const { rateLimit } = require('express-rate-limit');
+const { verifyAdmin } = require('../middlewares/authMiddleware');
+const { isSuperAdmin } = require('../middlewares/roleMiddleware');
+const c = require('./controller');
+const router = express.Router();
+router.use(verifyAdmin);
+const writeLimit = rateLimit({ windowMs: 60000, limit: 20, keyGenerator: (req) => String(req.user._id), standardHeaders: 'draft-7', legacyHeaders: false,
+  message: { success: false, message: 'Please wait a moment before making more campaign changes.' } });
+const connectionLimit = rateLimit({ windowMs: 60000, limit: 5, keyGenerator: (req) => String(req.user._id), standardHeaders: 'draft-7', legacyHeaders: false,
+  message: { success: false, message: 'Please wait before testing this sender again.' } });
+router.get('/metadata', c.metadata);
+router.post('/audience', c.preview);
+router.get('/trips', c.trips);
+router.get('/senders', c.senderList);
+router.post('/senders', isSuperAdmin, writeLimit, c.senderSave);
+router.put('/senders/:id', isSuperAdmin, writeLimit, c.senderSave);
+router.post('/senders/:id/verify', isSuperAdmin, connectionLimit, c.senderVerify);
+router.post('/senders/:id/test', isSuperAdmin, connectionLimit, c.senderTest);
+router.get('/filters', c.filters);
+router.post('/filters', writeLimit, c.filterSave);
+router.delete('/filters/:id', writeLimit, c.filterRemove);
+router.get('/', c.list);
+router.post('/', writeLimit, c.create);
+router.get('/:id/recipients', c.recipients);
+router.get('/:id', c.detail);
+router.put('/:id', writeLimit, c.update);
+router.delete('/:id', writeLimit, c.remove);
+router.post('/:id/:action', writeLimit, c.action);
+module.exports = router;

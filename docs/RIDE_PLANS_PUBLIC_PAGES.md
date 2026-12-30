@@ -1,0 +1,13 @@
+# Public policies and admin/client integration
+
+The public website implements `/ride-packs`, `/flexi-pass-policy`, `/ride-plans-help` and `/ride-plan-policies/:type?version=&locale=`. Each renders `GET /api/app/policies/:type` using canonical `ride-pack`, `flexi`, `cancellation`, `privacy`, `general-terms`, `faq` types. Locale is `en` or `hi`; exact versions are forwarded without choosing a newer version. Text is escaped by React; no policy HTML executes. Missing/draft policies display an honest unavailable state, never placeholder legal claims. Commercial rules remain separate from privacy. Legacy general/refund pages retain their purchased applicability and link to V2 terms.
+
+Published cancellation rules drive the FAQ example calculator. It calculates capped fee versus refund for an entered refundable amount; it never asserts that a reservation is eligible. The actual server cancellation quote determines cutoff, tax, source allocation, credit restoration and operator exceptions. Public calls to action explain that bookings/payments continue in the Passenger App.
+
+Admin pages provide live versioned catalogue and price/scope editors, immutable-version actions, audited sample-draft creation, purchased record/ledger inspectors, previewed credit/expiry adjustments, replacement compensation and fee waivers, policy/calendar editors, reports/exports, recovery and finance attribution configuration. JSON fields expose advanced domain configuration without duplicating server validation or inventing values. Report views retain exact server fields; money uses integer paise adapters.
+
+Route fare-tax eligibility and per-direction schedule shifts are explicit and permission-gated. Daily edits require affected reservation/pass impact preview; versioned execution revalidates. V2 financial targets are separated from legacy blanket refunds and deletion. Staff permissions are assigned in existing staff management. Server RBAC is authoritative.
+
+Driver manifests retain legacy reusable ticket identity and add V2 reservation metadata. Offline V2 scans use dated journey, expiry, revocation/payment/state checks and stable operation keys. Local scan does not consume a second credit; server boarding settles it once. Rejected queued scans are visible on journey preview without exposing QR payloads. Independent duties and GPS lifecycle are preserved.
+
+Verified locally: admin production build; focused admin adapter/action tests and full admin suite; focused V2 offline/sync tests and full driver suite; iOS/Android bundle export. Device gestures, real camera/OS permissions, production phone/provider flows and live legal publication were not exercised by these checks. Release flags/config remain server-controlled.
